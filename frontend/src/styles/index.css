@@ -1,0 +1,317 @@
+/**
+ * 全局样式文件
+ * 
+ * @author todoapp
+ * @version 1.0.0
+ * @since 2024-01-19
+ */
+
+/* 重置样式 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--el-text-color-primary);
+  background-color: var(--el-bg-color-page);
+}
+
+#app {
+  height: 100%;
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--el-fill-color-lighter);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--el-fill-color-dark);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--el-fill-color-darker);
+}
+
+/* 自定义CSS变量 */
+:root {
+  --todo-header-height: 60px;
+  --todo-sidebar-width: 280px;
+  --todo-border-radius: 8px;
+  --todo-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+  --todo-shadow-hover: 0 4px 20px 0 rgba(0, 0, 0, 0.15);
+  
+  /* 优先级颜色 */
+  --priority-high: #f56565;
+  --priority-medium: #ed8936;
+  --priority-low: #48bb78;
+  
+  /* 项目颜色 */
+  --project-inbox: #4299e1;
+  --project-work: #9f7aea;
+  --project-personal: #38b2ac;
+  
+  /* 状态颜色 */
+  --status-overdue: #e53e3e;
+  --status-due-today: #dd6b20;
+  --status-completed: #38a169;
+}
+
+/* 动画效果 */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.3s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+.slide-enter-active,
+.slide-leave-active {
+  transition: transform 0.3s ease;
+}
+
+.slide-enter-from {
+  transform: translateX(-100%);
+}
+
+.slide-leave-to {
+  transform: translateX(100%);
+}
+
+/* 任务完成动画 */
+.task-complete-enter-active {
+  transition: all 0.3s ease;
+}
+
+.task-complete-enter-from {
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+.task-complete-leave-active {
+  transition: all 0.3s ease;
+}
+
+.task-complete-leave-to {
+  opacity: 0;
+  transform: translateX(100%);
+}
+
+/* 工具类 */
+.text-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.text-break {
+  word-wrap: break-word;
+  word-break: break-all;
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.user-select-none {
+  user-select: none;
+}
+
+/* 优先级标识 */
+.priority-indicator {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+
+.priority-high {
+  background-color: var(--priority-high);
+}
+
+.priority-medium {
+  background-color: var(--priority-medium);
+}
+
+.priority-low {
+  background-color: var(--priority-low);
+}
+
+/* 项目标识 */
+.project-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: white;
+}
+
+.project-inbox {
+  background-color: var(--project-inbox);
+}
+
+.project-work {
+  background-color: var(--project-work);
+}
+
+.project-personal {
+  background-color: var(--project-personal);
+}
+
+/* 状态标识 */
+.status-overdue {
+  color: var(--status-overdue);
+  border-color: var(--status-overdue);
+}
+
+.status-due-today {
+  color: var(--status-due-today);
+  border-color: var(--status-due-today);
+}
+
+.status-completed {
+  color: var(--status-completed);
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  :root {
+    --todo-sidebar-width: 100%;
+  }
+  
+  .hide-mobile {
+    display: none !important;
+  }
+}
+
+@media (min-width: 769px) {
+  .show-mobile {
+    display: none !important;
+  }
+}
+
+/* Element Plus 组件样式覆盖 */
+.el-card {
+  border-radius: var(--todo-border-radius);
+  box-shadow: var(--todo-shadow);
+  transition: box-shadow 0.3s ease;
+}
+
+.el-card:hover {
+  box-shadow: var(--todo-shadow-hover);
+}
+
+.el-button {
+  border-radius: var(--todo-border-radius);
+}
+
+.el-input__wrapper {
+  border-radius: var(--todo-border-radius);
+}
+
+.el-select .el-input__wrapper {
+  border-radius: var(--todo-border-radius);
+}
+
+.el-dialog {
+  border-radius: var(--todo-border-radius);
+}
+
+/* 自定义组件样式 */
+.quick-add-input {
+  border: 2px dashed var(--el-border-color);
+  border-radius: var(--todo-border-radius);
+  padding: 12px 16px;
+  background-color: var(--el-bg-color);
+  transition: all 0.3s ease;
+}
+
+.quick-add-input:hover,
+.quick-add-input:focus {
+  border-color: var(--el-color-primary);
+  background-color: var(--el-bg-color-page);
+}
+
+.task-item {
+  padding: 16px;
+  border-radius: var(--todo-border-radius);
+  background-color: var(--el-bg-color);
+  border: 1px solid var(--el-border-color-lighter);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.task-item:hover {
+  border-color: var(--el-color-primary);
+  box-shadow: var(--todo-shadow);
+  transform: translateY(-2px);
+}
+
+.task-item.completed {
+  opacity: 0.6;
+  background-color: var(--el-fill-color-light);
+}
+
+.task-item.overdue {
+  border-left: 4px solid var(--status-overdue);
+}
+
+.task-item.due-today {
+  border-left: 4px solid var(--status-due-today);
+}
+
+/* 加载状态 */
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+  color: var(--el-text-color-secondary);
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 300px;
+  color: var(--el-text-color-secondary);
+}
+
+.empty-state-icon {
+  font-size: 64px;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+.empty-state-text {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.empty-state-description {
+  font-size: 14px;
+  opacity: 0.7;
+}
